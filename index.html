@@ -1,0 +1,1553 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Pembelajaran Kelas 1 SD</title>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+            overflow-x: hidden;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100%;
+        }
+
+        .page {
+            display: none;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-page {
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .welcome-title {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .welcome-emoji {
+            font-size: 100px;
+            margin: 30px 0;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .login-page {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .login-title {
+            font-size: 36px;
+            color: #667eea;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .input-group {
+            margin: 30px 0;
+        }
+
+        .input-field {
+            width: 80%;
+            padding: 20px;
+            font-size: 24px;
+            border: 3px solid #667eea;
+            border-radius: 20px;
+            text-align: center;
+            font-family: 'Comic Sans MS', Arial, sans-serif;
+        }
+
+        .subject-page {
+            padding: 30px;
+        }
+
+        .subject-title {
+            font-size: 36px;
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .subject-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .quiz-page {
+            padding: 30px;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-subject {
+            font-size: 28px;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .quiz-progress {
+            font-size: 20px;
+            color: #666;
+        }
+
+        .question-card {
+            background: #f8f9ff;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            font-size: 24px;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 26px;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .question-image {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .question-image svg {
+            max-width: 300px;
+            height: auto;
+        }
+
+        .answers {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .answer-btn {
+            background: white;
+            border: 4px solid #667eea;
+            padding: 20px;
+            font-size: 24px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .answer-btn:hover {
+            background: #f0f2ff;
+            transform: translateX(10px);
+        }
+
+        .answer-btn.correct {
+            background: #4ade80;
+            border-color: #22c55e;
+            color: white;
+        }
+
+        .answer-btn.incorrect {
+            background: #f87171;
+            border-color: #ef4444;
+            color: white;
+        }
+
+        .answer-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .notification {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px 60px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            z-index: 1000;
+            display: none;
+            animation: popIn 0.3s ease-out;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .notification.show {
+            display: block;
+        }
+
+        .notification-emoji {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .notification-text {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        .btn-speak {
+            background: #f59e0b;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-speak:hover {
+            background: #d97706;
+        }
+
+        .completion-page {
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .completion-emoji {
+            font-size: 120px;
+            margin: 30px 0;
+        }
+
+        .completion-title {
+            font-size: 42px;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .completion-message {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 40px;
+        }
+
+        .ranking-page {
+            padding: 30px;
+        }
+
+        .ranking-title {
+            font-size: 36px;
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .ranking-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+
+        .ranking-table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            font-size: 22px;
+            text-align: left;
+        }
+
+        .ranking-table th:first-child {
+            border-radius: 15px 0 0 15px;
+        }
+
+        .ranking-table th:last-child {
+            border-radius: 0 15px 15px 0;
+        }
+
+        .ranking-table td {
+            background: #f8f9ff;
+            padding: 15px;
+            font-size: 20px;
+            border-top: 2px solid #e5e7eb;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .ranking-table td:first-child {
+            border-left: 2px solid #e5e7eb;
+            border-radius: 15px 0 0 15px;
+        }
+
+        .ranking-table td:last-child {
+            border-right: 2px solid #e5e7eb;
+            border-radius: 0 15px 15px 0;
+        }
+
+        .ranking-medal {
+            font-size: 30px;
+            margin-right: 10px;
+        }
+
+        .score-display {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .welcome-title {
+                font-size: 36px;
+            }
+            
+            .btn {
+                font-size: 24px;
+                padding: 15px 40px;
+            }
+            
+            .question-text {
+                font-size: 22px;
+            }
+            
+            .answer-btn {
+                font-size: 20px;
+            }
+
+            .ranking-table {
+                font-size: 16px;
+            }
+
+            .ranking-table th, .ranking-table td {
+                padding: 10px;
+                font-size: 18px;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="container"><!-- Welcome Page -->
+   <div id="welcomePage" class="page active welcome-page">
+    <div class="welcome-emoji">
+     📚
+    </div>
+    <h1 class="welcome-title">Selamat Datang di Media Pembelajaran</h1>
+    <p style="font-size: 28px; color: #666; margin: 20px 0;">Kelas 1 SD Semester Ganjil</p><button class="btn" id="startBtn">Mulai Belajar</button>
+   </div><!-- Login Page -->
+   <div id="loginPage" class="page login-page">
+    <h2 class="login-title">Silahkan isi nama kamu</h2>
+    <div class="input-group"><input type="text" id="studentName" class="input-field" placeholder="Tulis nama kamu di sini...">
+    </div><button class="btn" id="loginBtn">Masuk</button>
+   </div><!-- Subject Selection Page -->
+   <div id="subjectPage" class="page subject-page">
+    <h2 class="subject-title">Mau belajar apa hari ini?</h2>
+    <p style="font-size: 24px; text-align: center; color: #666; margin-bottom: 20px;">Halo, <span id="studentNameDisplay"></span>! 🌟</p>
+    <div style="text-align: center; margin-bottom: 20px;"><button class="btn" onclick="showRanking()">🏆 Lihat Rangking</button>
+    </div>
+    <div class="subject-grid">
+     <div class="subject-card" onclick="startQuiz('pai')">
+      <div style="font-size: 40px; margin-bottom: 10px;">
+       🕌
+      </div> Pendidikan Agama Islam
+     </div>
+     <div class="subject-card" onclick="startQuiz('pancasila')">
+      <div style="font-size: 40px; margin-bottom: 10px;">
+       🇮   
+      </div> Pendidikan Pancasila
+     </div>
+     <div class="subject-card" onclick="startQuiz('indonesia')">
+      <div style="font-size: 40px; margin-bottom: 10px;">
+       📖
+      </div> Bahasa Indonesia
+     </div>
+     <div class="subject-card" onclick="startQuiz('matematika')">
+      <div style="font-size: 40px; margin-bottom: 10px;">
+       🔢
+      </div> Matematika
+     </div>
+     <div class="subject-card" onclick="startQuiz('pjok')">
+      <div style="font-size: 40px; margin-bottom: 10px;">
+       ⚽
+      </div> PJOK
+     </div>
+     <div class="subject-card" onclick="startQuiz('senirupa')">
+      <div style="font-size: 40px; margin-bottom: 10px;">
+       🎨
+      </div> Seni Rupa
+     </div>
+     <div class="subject-card" onclick="showBMRChapters()">
+      <div style="font-size: 40px; margin-bottom: 10px;">
+       🏛️
+      </div> Budaya Melayu Riau
+     </div>
+    </div>
+   </div><!-- Quiz Page -->
+   <div id="quizPage" class="page quiz-page">
+    <div class="quiz-header">
+     <div class="quiz-subject" id="quizSubject"></div>
+     <div class="quiz-progress" id="quizProgress"></div>
+    </div>
+    <div id="quizContent"></div>
+    <div class="nav-buttons"><button class="btn-secondary" onclick="backToSubjects()">Kembali ke Menu</button> <button class="btn-speak" onclick="speakQuestion()">🔊 Bacakan Soal</button>
+    </div>
+   </div><!-- Completion Page -->
+   <div id="completionPage" class="page completion-page">
+    <div class="completion-emoji">
+     🎉
+    </div>
+    <h2 class="completion-title">Selamat!</h2>
+    <p class="completion-message">Kamu sudah menyelesaikan semua soal!</p>
+    <div class="score-display" id="finalScore"></div><button class="btn" onclick="backToSubjects()">Pilih Pelajaran Lain</button> <button class="btn" onclick="showRanking()">🏆 Lihat Rangking</button>
+   </div><!-- BMR Chapters Page -->
+   <div id="bmrChaptersPage" class="page subject-page">
+    <h2 class="subject-title">Pilih Bab Budaya Melayu Riau</h2>
+    <div class="subject-grid">
+     <div class="subject-card" onclick="startQuiz('bmr_bab1')">
+      <div style="font-size: 40px; margin-bottom: 10px;">
+       👨‍👩‍👧‍👦
+      </div> Bab 1: Keluarga
+     </div>
+     <div class="subject-card" onclick="startQuiz('bmr_bab2')">
+      <div style="font-size: 40px; margin-bottom: 10px;">
+       ⛵
+      </div> Bab 2: Lancang Kuning &amp; Adab
+     </div>
+    </div>
+    <div style="text-align: center; margin-top: 30px;"><button class="btn-secondary" onclick="backToSubjects()">Kembali ke Menu</button>
+    </div>
+   </div><!-- Ranking Page -->
+   <div id="rankingPage" class="page ranking-page">
+    <h2 class="ranking-title">🏆 Papan Rangking 🏆</h2>
+    <div id="rankingContent"></div>
+    <div style="text-align: center; margin-top: 30px;"><button class="btn" onclick="backToSubjects()">Kembali ke Menu</button>
+    </div>
+   </div>
+  </div><!-- Notification -->
+  <div id="notification" class="notification">
+   <div class="notification-emoji" id="notifEmoji"></div>
+   <div class="notification-text" id="notifText"></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+        let currentStudent = '';
+        let currentQuestionIndex = 0;
+        let quizData = [];
+        let currentSubject = '';
+        let correctAnswers = 0;
+        let shuffledQuestions = [];
+        let currentQuestion = null;
+        let allScoresData = [];
+
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const synth = window.speechSynthesis;
+
+        // Database soal lengkap
+        const allQuestions = {
+            pai: [
+                {
+                    question: "Perhatikan gambar dibawah ini!\n\nGambar diatas kitab yang diturunkan adalah ...",
+                    image: "quran",
+                    answers: ["Alqur'an", "Alhadist", "Injil"],
+                    correct: 0
+                },
+                {
+                    question: "Alqur'an merupakan kitab suci umat ...",
+                    answers: ["Islam", "Kristen", "Hindu"],
+                    correct: 0
+                },
+                {
+                    question: "Perhatikan gambar dibawah ini!\n\nHuruf diatas dinamakan ...",
+                    image: "alif",
+                    answers: ["Alif", "Ya'", "Jim"],
+                    correct: 0
+                },
+                {
+                    question: "Perhatikan gambar dibawah ini!\n\nHuruf diatas terdiri dari ...",
+                    image: "letters",
+                    answers: ["Ba' dan Alif", "Jim dan lam", "sin dan tho'"],
+                    correct: 0
+                },
+                {
+                    question: "Perhatikan gambar dibawah ini!\n\nGambar diatas huruf dal berharokat ...",
+                    image: "dal",
+                    answers: ["Fathah", "Kasroh", "Dommah"],
+                    correct: 0
+                },
+                {
+                    question: "Perhatikan contoh huruf hijaiyah berharakat:\n1. Huruf Ba' berharakat fathah dibaca Ba\n2. Huruf Ba' berharakat kasroh dibaca Bi\n\nPernyataan nomor 1 huruf Ba berharakat fathah dibaca ...",
+                    answers: ["Ba", "Bi", "Bu"],
+                    correct: 0
+                },
+                {
+                    question: "Rukun Iman pertama adalah iman kepada ...",
+                    answers: ["Rosul", "Malaikat", "Alloh"],
+                    correct: 2
+                },
+                {
+                    question: "Nama-nama Nabi: 1.Muhammad 2.Isa 3.Musa\n\nNama Nabi kita Adalah ...",
+                    answers: ["Musa", "Muhammad", "Isa"],
+                    correct: 1
+                },
+                {
+                    question: "Perhatikan gambar dibawah ini!\n\nJumlah rukun islam ada ...",
+                    image: "rukun",
+                    answers: ["3", "5", "6"],
+                    correct: 1
+                },
+                {
+                    question: "Perhatikan gambar dibawah ini!\n\nGambar diatas menunjukan menyayangi ...",
+                    image: "family",
+                    answers: ["Orang Tua", "Guru", "Adik"],
+                    correct: 0
+                }
+            ],
+            pancasila: [
+                {
+                    question: "Perhatikan gambar di bawah ini!\n\nSupaya gigi tidak berlubang kita harus rajin ...",
+                    image: "toothbrush",
+                    answers: ["Sikat gigi", "Cuci tangan", "Cuci kaki"],
+                    correct: 0
+                },
+                {
+                    question: "Perhatikan gambar berikut!\n\nSiapakah nama anak tersebut?",
+                    image: "boy",
+                    answers: ["Dinda", "Beni", "Edo"],
+                    correct: 1
+                },
+                {
+                    question: "Manfaat mematuhi peraturan adalah ...",
+                    answers: ["Membosankan", "Tertib dan nyaman", "Dipuji teman"],
+                    correct: 1
+                },
+                {
+                    question: "Amati gambar di bawah ini\n\nGambar di atas menunjukkan sikap ...",
+                    image: "teamwork",
+                    answers: ["Berkerja sama", "Bermusuhan", "Bertengkar"],
+                    correct: 0
+                },
+                {
+                    question: "Merapikan mainan setelah bermain adalah aturan yang ada di ...",
+                    answers: ["Rumah", "Sekolah", "Kantor"],
+                    correct: 0
+                },
+                {
+                    question: "Perhatikan gambar berikut!\n\nBerapa jumlah anak laki-laki pada gambar diatas?",
+                    image: "children",
+                    answers: ["Satu", "Dua", "Tiga"],
+                    correct: 1
+                },
+                {
+                    question: "Dengan kebersamaan di sekolah, semua murid menjadi ...",
+                    answers: ["Bermalas-malasan", "Semangat belajar", "Tidak nyaman"],
+                    correct: 1
+                },
+                {
+                    question: "Gambar dibawah ini menunjukkan bekerja sama di lingkungan ...",
+                    image: "school_coop",
+                    answers: ["Rumah", "Desa", "Sekolah"],
+                    correct: 2
+                },
+                {
+                    question: "Tata tertib harus kita ...",
+                    answers: ["Biarkan", "Taati", "Dengarkan"],
+                    correct: 1
+                },
+                {
+                    question: "Saat ayah memberi nasehat, sikap kita sebaiknya ...",
+                    answers: ["Berbicara", "Bermain bersama teman", "Mendengarkan"],
+                    correct: 2
+                }
+            ],
+            matematika: [
+                {
+                    question: "Mula-mula ada 9 kelereng.\nHalim mengambil 2 kelereng.\nSekarang tersisa _____ kelereng",
+                    answers: ["5", "6", "7"],
+                    correct: 2
+                },
+                {
+                    question: "Perhatikan gambar berikut!\n\nMula-mula ada 6 kupu-kupu di bunga.\nAda 2 kupu-kupu terbang.\nSekarang tersisa_____ kupu-kupu di bunga",
+                    image: "butterfly",
+                    answers: ["5", "4", "3"],
+                    correct: 1
+                },
+                {
+                    question: "Perhatikan gambar berikut!\n\nAda 7 kumbang hinggap di atas daun mangga, kemudian 2 kumbang yang lain terbang. Tersisa berapa kumbang yang ada diatas daun tersebut...",
+                    image: "beetle",
+                    answers: ["Empat", "Enam", "Lima"],
+                    correct: 2
+                },
+                {
+                    question: "Hasil dari 8-2=.......",
+                    answers: ["6", "5", "7"],
+                    correct: 0
+                },
+                {
+                    question: "Perhatikan gambar berikut!\n\nHasil pengurangan dari 8-4=___ adalah",
+                    image: "subtract",
+                    answers: ["3", "4", "5"],
+                    correct: 1
+                },
+                {
+                    question: "Perhatikan gambar berikut!\n\nSemua ada 10 kotak, terisi 6. Banyaknya kotak yang kosong adalah 10 – 6 =___ adalah....",
+                    image: "boxes",
+                    answers: ["2", "3", "4"],
+                    correct: 2
+                },
+                {
+                    question: "Gunakan tanda + atau – pada\n4          4 = 8",
+                    answers: ["–", "+", ">"],
+                    correct: 1
+                },
+                {
+                    question: "Perhatikan gambar berikut!\n\nAtap rumah pada gambar diatas berbentuk...",
+                    image: "house",
+                    answers: ["Segitiga", "Lingkaran", "Persegi"],
+                    correct: 0
+                },
+                {
+                    question: "Jendela pada gambar rumah diatas berbentuk...",
+                    image: "house",
+                    answers: ["Lingkaran", "Persegi", "Lengkung"],
+                    correct: 1
+                },
+                {
+                    question: "Perhatikan gambar berikut!\n\nBangun datar yang satu kelompok dengan gambar di atas adalah...",
+                    image: "triangle",
+                    answers: ["Segitiga", "Lingkaran", "Persegi"],
+                    correct: 0
+                }
+            ],
+            indonesia: [
+                {
+                    question: "Manakah kata dibawah ini yang memiliki 3 suku kata?",
+                    answers: ["KE-LIN-CI", "BU-KU", "KU-KU"],
+                    correct: 0
+                },
+                {
+                    question: "Dibawah ini hewan yang bergerak dengan cara berlari adalah?",
+                    answers: ["Kucing", "Ikan", "Burung"],
+                    correct: 0
+                },
+                {
+                    question: "Perhatikan gambar berikut!\n\nSiapakah nama yang tertulis di gambar?",
+                    image: "name_boni",
+                    answers: ["Bela", "Bonita", "Boni"],
+                    correct: 2
+                },
+                {
+                    question: "Perhatikan gambar berikut!\n\nGambar diatas adalah gambar?",
+                    image: "turtle",
+                    answers: ["Kuda", "Kura-Kura", "Kucing"],
+                    correct: 1
+                },
+                {
+                    question: "Dibawah ini hewan yang bergerak dengan cara terbang adalah...",
+                    answers: ["Kupu-Kupu", "Kelinci", "Kangguru"],
+                    correct: 0
+                },
+                {
+                    question: "Perhatikan gambar berikut!\n\nGambar di atas adalah gambar...",
+                    image: "beetle2",
+                    answers: ["Kumbang", "Naga", "Lalat"],
+                    correct: 0
+                },
+                {
+                    question: "Kuman yang masuk ke dalam perut bisa membuat kita?",
+                    answers: ["Pusing", "Demam", "Diare"],
+                    correct: 2
+                },
+                {
+                    question: "Biasanya kuman terdapat di tempat yang?",
+                    answers: ["Kotor", "Bersih", "Indah"],
+                    correct: 0
+                },
+                {
+                    question: "Perhatikan gambar berikut!\n\nHewan diatas bergerak dengan cara...",
+                    image: "snake",
+                    answers: ["Melata", "Terbang", "Berlari"],
+                    correct: 0
+                },
+                {
+                    question: "Hewan yang memiliki awalan suku kata 'le' adalah...",
+                    answers: ["Lembu", "Kucing", "Anjing"],
+                    correct: 0
+                }
+            ],
+            senirupa: [
+                {
+                    question: "Posisi memegang pensil yang benar adalah.....",
+                    answers: ["Miring", "Menunduk", "Tegak"],
+                    correct: 0
+                },
+                {
+                    question: "Garis pada gambar tersebut berbentuk...",
+                    image: "curved_line",
+                    answers: ["Lengkung", "Lurus", "Segitiga"],
+                    correct: 0
+                },
+                {
+                    question: "Bahan yang digunakan pada gambar tersebut adalah...",
+                    image: "leaf_art",
+                    answers: ["Batu dan daun", "Daun dan biji", "Daun dan kayu"],
+                    correct: 1
+                },
+                {
+                    question: "Bahan untuk membuat gambar anak ayam tersebut menggunakan...",
+                    image: "chick_art",
+                    answers: ["Biji jagung", "Biji salak", "Biji kurma"],
+                    correct: 0
+                },
+                {
+                    question: "Pohon pada gambar tersebut terbuat dari...",
+                    image: "tree_art",
+                    answers: ["Botol plastik", "Tutup botol", "Botol beling"],
+                    correct: 1
+                },
+                {
+                    question: "Benda-benda yang dipakai anak perempuan biasanya berwarna...",
+                    answers: ["Hitam", "Biru", "Merah muda"],
+                    correct: 2
+                },
+                {
+                    question: "Dari gambar tersebut yang memiliki ekspresi tersenyum adalah...",
+                    image: "family_smile",
+                    answers: ["Temnia", "Ibu", "Mb Agy"],
+                    correct: 1
+                },
+                {
+                    question: "Garis pada bagian bawah pohon tersebut digunakan agar pohon tidak terlihat...",
+                    image: "tree_ground",
+                    answers: ["Mengapung", "Membesar", "Mengecil"],
+                    correct: 0
+                },
+                {
+                    question: "Gambar tersebut lebih besar ... daripada badan",
+                    image: "proportion",
+                    answers: ["Tangan", "Kepala", "Hidung"],
+                    correct: 1
+                },
+                {
+                    question: "Ekor dari gambar tersebut berbentuk...",
+                    image: "bird_tail",
+                    answers: ["Lingkaran", "Segiempat", "Segitiga"],
+                    correct: 2
+                }
+            ],
+            pjok: [
+                {
+                    question: "Bedasarkan gambar di samping menunjukkan gerak?",
+                    image: "throw_ball",
+                    answers: ["Melempar bola", "Menendang bola", "Menangkap bola"],
+                    correct: 0
+                },
+                {
+                    question: "Pandangan mata saat melempar bola adalah……",
+                    answers: ["Ke samping", "Ke bawah", "Ke depan"],
+                    correct: 2
+                },
+                {
+                    question: "Aktifitas gerak di samping adalah?",
+                    image: "roll_ball",
+                    answers: ["Gerakan melempar bola menggelinding", "Gerakan melempar bola melambung", "Gerakan melempar bola kedepan"],
+                    correct: 0
+                },
+                {
+                    question: "Aktivitas pada gambar di bawah adalah .....",
+                    image: "kick_ball",
+                    answers: ["Gerakan melempar bola", "Gerakan menendang bola", "Gerakan menangkap bola"],
+                    correct: 1
+                },
+                {
+                    question: "Berikut ini yang termasuk gerak manipulatif adalah……",
+                    answers: ["Lari", "Jalan", "Melempar"],
+                    correct: 2
+                },
+                {
+                    question: "Agar lemparan kita jauh, maka kita melemparnya dengan....",
+                    answers: ["Kuat", "Lemah", "Biasa saja"],
+                    correct: 0
+                },
+                {
+                    question: "Latihan melempar bola dapat menguatkan otot bagian..….",
+                    answers: ["Kaki", "Lutut", "Tangan"],
+                    correct: 2
+                },
+                {
+                    question: "Berdiri dengan satu kaki dapat melatih….",
+                    answers: ["Kelincahan", "Kekuatan", "Keseimbangan"],
+                    correct: 2
+                },
+                {
+                    question: "Gambar di samping merupakan gerakan…",
+                    image: "forward_roll",
+                    answers: ["Berguling ke belakang", "Bergulir ke depan", "Berguling ke samping"],
+                    correct: 1
+                },
+                {
+                    question: "Sebelum melakukan olahraga apa yang pertama kali kita lakukan……..",
+                    answers: ["Pemanasan", "Langsung lari", "Bermain – main"],
+                    correct: 0
+                }
+            ],
+            bmr_bab1: [
+                {
+                    question: "Keluarga inti disebut juga keluarga.....",
+                    answers: ["Tambahan", "Utama", "Bersama"],
+                    correct: 1
+                },
+                {
+                    question: "Keluarga inti terdiri dari ayah, ibu dan......",
+                    answers: ["Anak", "Paman", "Bibi"],
+                    correct: 0
+                },
+                {
+                    question: "Yang bukan termasuk keluarga inti yaitu....",
+                    answers: ["Anak", "Ayah", "Paman"],
+                    correct: 2
+                },
+                {
+                    question: "Kepada adik harus saling.....",
+                    answers: ["Menyanyangi", "Membenci", "Memusuhi"],
+                    correct: 0
+                },
+                {
+                    question: "Anak terakhir disebut anak.....",
+                    answers: ["Sulung", "Tunggal", "Bungsu"],
+                    correct: 2
+                },
+                {
+                    question: "Huruf ب dalam tulisan arab melayu dibaca.....",
+                    answers: ["Bi", "Bu", "Ba"],
+                    correct: 2
+                },
+                {
+                    question: "بوبو dibaca.....",
+                    answers: ["Bubu", "Bibi", "Babu"],
+                    correct: 0
+                },
+                {
+                    question: "Kata babu bila ditulis kedalam tulisan arab melayu menjadi......",
+                    answers: ["با  و", "بوبا", "ب با"],
+                    correct: 0
+                },
+                {
+                    question: "سيسي dibaca.....",
+                    answers: ["Susi", "Sisi", "Sasi"],
+                    correct: 1
+                },
+                {
+                    question: "Kepada orang tua laki-laki ayah kita dalam adat melayu disebut.....",
+                    answers: ["Pak De", "Boru", "Atuk"],
+                    correct: 2
+                },
+                {
+                    question: "Kepada orang tua perempuan ayah kita dalam adat melayu disebut.....",
+                    answers: ["Atuk Mak", "Bibi", "Tante"],
+                    correct: 0
+                },
+                {
+                    question: "Kepada atuk kita harus.....",
+                    answers: ["Menghormati", "Membenci", "Memarahi"],
+                    correct: 0
+                },
+                {
+                    question: "Kata lilu bila ditulis kedalam tulisan arab melayu menjadi.....",
+                    answers: ["لولي", "ليلي", "لولي"],
+                    correct: 1
+                },
+                {
+                    question: "Saudara perempuan ayah kita dalam adat melayu disebut......",
+                    answers: ["Bibi", "Mak Ngah", "Tante"],
+                    correct: 1
+                },
+                {
+                    question: "Kapal Lancang Kuning berasal dari daerah..",
+                    answers: ["Melayu Riau", "Sumatra Barat", "Sumatra Utara"],
+                    correct: 0
+                }
+            ],
+            bmr_bab2: [
+                {
+                    question: "Lancang kuning berlayar.....",
+                    answers: ["Siang", "Malam", "Sore"],
+                    correct: 1
+                },
+                {
+                    question: "Pantun dibaca secara baik dan......",
+                    answers: ["Salah", "Acak-acakan", "Indah"],
+                    correct: 2
+                },
+                {
+                    question: "Haluan menuju ke laut....",
+                    answers: ["Dangkal", "Dalam", "Jauh"],
+                    correct: 1
+                },
+                {
+                    question: "Lancang kuning, Lancang kuning berlayar malam Hai berlayar malam, apa judul pantun tersebut.",
+                    answers: ["Lancang kuning", "Berlayar malam", "Kapal Tenggelam"],
+                    correct: 0
+                },
+                {
+                    question: "Sikap serta tingkah laku kita terhadap lingkungan, alam dan masyarakat disebut.....",
+                    answers: ["Adab", "Perbuatan", "Ucapan"],
+                    correct: 0
+                },
+                {
+                    question: "Adab dalam melayu menjadikan orang yang.....",
+                    answers: ["Baik", "Jahat", "Pembangkang"],
+                    correct: 0
+                },
+                {
+                    question: "Anak yang beradap ketika hendak pergi kesekolah terlebih dahulu....kepada orang tua",
+                    answers: ["Bersalaman", "Meminta uang", "Langsung pergi"],
+                    correct: 0
+                },
+                {
+                    question: "Sebelum makan dan minum kita harus membaca.....",
+                    answers: ["Buku", "Koran", "Doa"],
+                    correct: 2
+                },
+                {
+                    question: "Sesuai dengan adabnya makan dan minum harus.....",
+                    answers: ["Berdiri", "Berlari", "Duduk"],
+                    correct: 2
+                },
+                {
+                    question: "Menurut adab melayu ketika bersalam kita harus.....",
+                    answers: ["Mencium tangan", "Mencium kaki", "Mencium kening"],
+                    correct: 0
+                },
+                {
+                    question: "Kata kaki bila ditulis dengan tulisan arab melayu menjadi.....",
+                    answers: ["ککی", "کاکی", "کیکو"],
+                    correct: 1
+                },
+                {
+                    question: "کاکو dibaca.....",
+                    answers: ["Kaki", "Kaku", "Kuku"],
+                    correct: 1
+                },
+                {
+                    question: "Kepada orang yang kita hormati ketika bersalam kita letakkan di.....",
+                    answers: ["Telinga", "Kening", "Kepala"],
+                    correct: 1
+                },
+                {
+                    question: "Kepada guru kita mesti.....",
+                    answers: ["Memarahinya", "Menghormatinya", "Melawannya"],
+                    correct: 1
+                },
+                {
+                    question: "Pantun Lancang Kuning mengajarkan nilai.....",
+                    answers: ["Kesombongan", "Budaya dan keindahan", "Kemarahan"],
+                    correct: 1
+                }
+            ]
+        };
+
+        function getImageSVG(type) {
+            const svgs = {
+                quran: '<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="20" width="140" height="210" fill="#2d5016" stroke="#1a3009" stroke-width="3" rx="5"/><rect x="40" y="30" width="120" height="190" fill="#f4e4c1" stroke="#d4c4a1" stroke-width="2" rx="3"/><text x="100" y="80" font-size="24" fill="#2d5016" text-anchor="middle" font-family="Arial">القرآن</text><text x="100" y="110" font-size="16" fill="#2d5016" text-anchor="middle" font-family="Arial">الكريم</text><path d="M 60 130 Q 100 140 140 130" stroke="#2d5016" fill="none" stroke-width="2"/><circle cx="100" cy="160" r="25" fill="none" stroke="#2d5016" stroke-width="2"/><path d="M 85 160 L 95 170 L 115 150" stroke="#2d5016" fill="none" stroke-width="3"/></svg>',
+                alif: '<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="160" height="210" fill="#f0f9ff" stroke="#0284c7" stroke-width="3" rx="10"/><text x="100" y="90" font-size="120" fill="#0284c7" text-anchor="middle" font-family="Arial">ا</text><text x="100" y="200" font-size="24" fill="#334155" text-anchor="middle" font-family="Arial">Alif</text></svg>',
+                letters: '<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="160" height="210" fill="#fef3c7" stroke="#f59e0b" stroke-width="3" rx="10"/><text x="70" y="100" font-size="80" fill="#f59e0b" text-anchor="middle" font-family="Arial">ب</text><text x="130" y="100" font-size="80" fill="#f59e0b" text-anchor="middle" font-family="Arial">ا</text><text x="100" y="180" font-size="20" fill="#334155" text-anchor="middle" font-family="Arial">Ba\' dan Alif</text></svg>',
+                dal: '<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="160" height="210" fill="#fce7f3" stroke="#db2777" stroke-width="3" rx="10"/><text x="100" y="110" font-size="100" fill="#db2777" text-anchor="middle" font-family="Arial">دَ</text><text x="100" y="200" font-size="24" fill="#334155" text-anchor="middle" font-family="Arial">Dal Fathah</text></svg>',
+                rukun: '<svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="280" height="230" fill="#e0f2fe" stroke="#0284c7" stroke-width="3" rx="10"/><g transform="translate(30, 40)"><circle cx="20" cy="20" r="15" fill="#0284c7"/><text x="20" y="26" font-size="16" fill="white" text-anchor="middle" font-weight="bold">1</text><text x="50" y="26" font-size="14" fill="#334155">Syahadat</text></g><g transform="translate(30, 80)"><circle cx="20" cy="20" r="15" fill="#0284c7"/><text x="20" y="26" font-size="16" fill="white" text-anchor="middle" font-weight="bold">2</text><text x="50" y="26" font-size="14" fill="#334155">Sholat</text></g><g transform="translate(30, 120)"><circle cx="20" cy="20" r="15" fill="#0284c7"/><text x="20" y="26" font-size="16" fill="white" text-anchor="middle" font-weight="bold">3</text><text x="50" y="26" font-size="14" fill="#334155">Zakat</text></g><g transform="translate(30, 160)"><circle cx="20" cy="20" r="15" fill="#0284c7"/><text x="20" y="26" font-size="16" fill="white" text-anchor="middle" font-weight="bold">4</text><text x="50" y="26" font-size="14" fill="#334155">Puasa</text></g><g transform="translate(30, 200)"><circle cx="20" cy="20" r="15" fill="#0284c7"/><text x="20" y="26" font-size="16" fill="white" text-anchor="middle" font-weight="bold">5</text><text x="50" y="26" font-size="14" fill="#334155">Haji</text></g></svg>',
+                family: '<svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="280" height="230" fill="#fef9c3" stroke="#eab308" stroke-width="3" rx="10"/><circle cx="100" cy="80" r="25" fill="#fbbf24"/><rect x="80" y="105" width="40" height="60" fill="#3b82f6" rx="5"/><circle cx="150" cy="90" r="20" fill="#fbbf24"/><rect x="135" y="110" width="30" height="50" fill="#ec4899" rx="5"/><circle cx="200" cy="100" r="18" fill="#fbbf24"/><rect x="188" y="118" width="24" height="40" fill="#10b981" rx="5"/><path d="M 75 105 Q 70 95 75 85" stroke="#78350f" fill="none" stroke-width="2"/><path d="M 125 105 Q 130 95 125 85" stroke="#78350f" fill="none" stroke-width="2"/><text x="150" y="210" font-size="20" fill="#78350f" text-anchor="middle" font-weight="bold">Keluarga</text><path d="M 80 130 L 135 135" stroke="#78350f" fill="none" stroke-width="2"/><path d="M 165 135 L 188 140" stroke="#78350f" fill="none" stroke-width="2"/></svg>',
+                toothbrush: '<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="180" height="230" fill="#e0f2fe" stroke="#0284c7" stroke-width="3" rx="10"/><rect x="70" y="50" width="60" height="120" fill="#3b82f6" rx="5"/><rect x="75" y="60" width="10" height="40" fill="#60a5fa"/><rect x="90" y="60" width="10" height="40" fill="#60a5fa"/><rect x="105" y="60" width="10" height="40" fill="#60a5fa"/><ellipse cx="100" cy="185" rx="40" ry="25" fill="#93c5fd"/><text x="100" y="220" font-size="18" fill="#0284c7" text-anchor="middle" font-weight="bold">Sikat Gigi</text></svg>',
+                boy: '<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="180" height="230" fill="#fef3c7" stroke="#f59e0b" stroke-width="3" rx="10"/><circle cx="100" cy="80" r="30" fill="#fbbf24"/><circle cx="90" cy="75" r="4" fill="#000"/><circle cx="110" cy="75" r="4" fill="#000"/><path d="M 85 90 Q 100 100 115 90" stroke="#000" fill="none" stroke-width="2"/><rect x="75" y="110" width="50" height="70" fill="#3b82f6" rx="8"/><text x="100" y="220" font-size="22" fill="#f59e0b" text-anchor="middle" font-weight="bold">Beni</text></svg>',
+                teamwork: '<svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="280" height="230" fill="#dfe3ee" stroke="#475569" stroke-width="3" rx="10"/><circle cx="80" cy="80" r="20" fill="#fbbf24"/><rect x="65" y="100" width="30" height="50" fill="#3b82f6" rx="5"/><circle cx="150" cy="80" r="20" fill="#fbbf24"/><rect x="135" y="100" width="30" height="50" fill="#ec4899" rx="5"/><circle cx="220" cy="80" r="20" fill="#fbbf24"/><rect x="205" y="100" width="30" height="50" fill="#10b981" rx="5"/><path d="M 95 120 L 135 120" stroke="#475569" stroke-width="3"/><path d="M 165 120 L 205 120" stroke="#475569" stroke-width="3"/><text x="150" y="200" font-size="20" fill="#475569" text-anchor="middle" font-weight="bold">Kerja Sama</text></svg>',
+                children: '<svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="280" height="230" fill="#fce7f3" stroke="#db2777" stroke-width="3" rx="10"/><circle cx="100" cy="80" r="22" fill="#fbbf24"/><rect x="83" y="102" width="34" height="60" fill="#3b82f6" rx="5"/><circle cx="200" cy="80" r="22" fill="#fbbf24"/><rect x="183" y="102" width="34" height="60" fill="#3b82f6" rx="5"/><text x="150" y="210" font-size="20" fill="#db2777" text-anchor="middle" font-weight="bold">2 Anak Laki-laki</text></svg>',
+                school_coop: '<svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="280" height="230" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3" rx="10"/><rect x="100" y="60" width="100" height="80" fill="#fbbf24" stroke="#f59e0b" stroke-width="2"/><polygon points="150,30 100,60 200,60" fill="#dc2626"/><rect x="130" y="100" width="20" height="40" fill="#7c3aed"/><rect x="160" y="80" width="25" height="25" fill="#60a5fa"/><circle cx="60" cy="130" r="15" fill="#fbbf24"/><rect x="48" y="145" width="24" height="40" fill="#3b82f6" rx="3"/><circle cx="240" cy="130" r="15" fill="#fbbf24"/><rect x="228" y="145" width="24" height="40" fill="#ec4899" rx="3"/><text x="150" y="220" font-size="18" fill="#4f46e5" text-anchor="middle" font-weight="bold">Sekolah</text></svg>',
+                butterfly: '<svg viewBox="0 0 250 200" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="240" height="190" fill="#fef9c3" stroke="#eab308" stroke-width="2" rx="8"/><ellipse cx="80" cy="70" rx="25" ry="35" fill="#ec4899"/><ellipse cx="80" cy="110" rx="25" ry="35" fill="#a855f7"/><ellipse cx="120" cy="70" rx="25" ry="35" fill="#ec4899"/><ellipse cx="120" cy="110" rx="25" ry="35" fill="#a855f7"/><ellipse cx="100" cy="90" rx="8" ry="25" fill="#78350f"/><line x1="100" y1="70" x2="90" y2="55" stroke="#78350f" stroke-width="2"/><line x1="100" y1="70" x2="110" y2="55" stroke="#78350f" stroke-width="2"/><text x="125" y="180" font-size="16" fill="#78350f">4 kupu-kupu</text></svg>',
+                beetle: '<svg viewBox="0 0 250 200" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="240" height="190" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="8"/><ellipse cx="100" cy="90" rx="30" ry="40" fill="#166534"/><ellipse cx="85" cy="75" rx="12" ry="18" fill="#15803d"/><ellipse cx="115" cy="75" rx="12" ry="18" fill="#15803d"/><line x1="70" y1="80" x2="50" y2="70" stroke="#166534" stroke-width="2"/><line x1="70" y1="90" x2="50" y2="90" stroke="#166534" stroke-width="2"/><line x1="70" y1="100" x2="50" y2="110" stroke="#166534" stroke-width="2"/><line x1="130" y1="80" x2="150" y2="70" stroke="#166534" stroke-width="2"/><line x1="130" y1="90" x2="150" y2="90" stroke="#166534" stroke-width="2"/><line x1="130" y1="100" x2="150" y2="110" stroke="#166534" stroke-width="2"/><text x="125" y="180" font-size="16" fill="#166534">5 kumbang</text></svg>',
+                subtract: '<svg viewBox="0 0 250 200" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="240" height="190" fill="#dfe3ee" stroke="#475569" stroke-width="2" rx="8"/><circle cx="40" cy="60" r="15" fill="#3b82f6"/><circle cx="70" cy="60" r="15" fill="#3b82f6"/><circle cx="100" cy="60" r="15" fill="#3b82f6"/><circle cx="130" cy="60" r="15" fill="#3b82f6"/><circle cx="160" cy="60" r="15" fill="#ef4444" stroke="#000" stroke-width="2" stroke-dasharray="5,5"/><circle cx="190" cy="60" r="15" fill="#ef4444" stroke="#000" stroke-width="2" stroke-dasharray="5,5"/><circle cx="220" cy="60" r="15" fill="#ef4444" stroke="#000" stroke-width="2" stroke-dasharray="5,5"/><circle cx="250" cy="60" r="15" fill="#ef4444" stroke="#000" stroke-width="2" stroke-dasharray="5,5"/><text x="125" y="140" font-size="28" fill="#475569" text-anchor="middle" font-weight="bold">8 - 4 = 4</text></svg>',
+                boxes: '<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="290" height="190" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" rx="8"/><rect x="20" y="40" width="25" height="25" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/><rect x="50" y="40" width="25" height="25" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/><rect x="80" y="40" width="25" height="25" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/><rect x="110" y="40" width="25" height="25" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/><rect x="140" y="40" width="25" height="25" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/><rect x="170" y="40" width="25" height="25" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/><rect x="20" y="70" width="25" height="25" fill="#ffffff" stroke="#1e40af" stroke-width="2"/><rect x="50" y="70" width="25" height="25" fill="#ffffff" stroke="#1e40af" stroke-width="2"/><rect x="80" y="70" width="25" height="25" fill="#ffffff" stroke="#1e40af" stroke-width="2"/><rect x="110" y="70" width="25" height="25" fill="#ffffff" stroke="#1e40af" stroke-width="2"/><text x="150" y="140" font-size="24" fill="#78350f" font-weight="bold">10 - 6 = 4</text></svg>',
+                house: '<svg viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="240" height="240" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" rx="8"/><polygon points="125,50 60,110 190,110" fill="#dc2626"/><rect x="70" y="110" width="110" height="100" fill="#fbbf24" stroke="#f59e0b" stroke-width="2"/><rect x="95" y="150" width="25" height="40" fill="#7c3aed"/><rect x="130" y="130" width="30" height="30" fill="#60a5fa" stroke="#1e40af" stroke-width="2"/><text x="125" y="230" font-size="16" fill="#0284c7" text-anchor="middle">Rumah</text></svg>',
+                triangle: '<svg viewBox="0 0 250 200" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="240" height="190" fill="#fce7f3" stroke="#db2777" stroke-width="2" rx="8"/><polygon points="125,50 60,150 190,150" fill="#ec4899" stroke="#db2777" stroke-width="3"/><text x="125" y="180" font-size="20" fill="#db2777" text-anchor="middle" font-weight="bold">Segitiga</text></svg>',
+                name_boni: '<svg viewBox="0 0 250 200" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="240" height="190" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" rx="8"/><text x="125" y="100" font-size="48" fill="#4f46e5" text-anchor="middle" font-weight="bold" font-family="Arial">Boni</text><rect x="30" y="110" width="190" height="3" fill="#4f46e5"/></svg>',
+                turtle: '<svg viewBox="0 0 250 220" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="240" height="210" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="8"/><ellipse cx="125" cy="100" rx="60" ry="40" fill="#15803d"/><path d="M 75 90 L 75 110 L 90 110 L 90 90 Z" fill="#166534"/><path d="M 95 85 L 95 105 L 110 105 L 110 85 Z" fill="#166534"/><path d="M 115 85 L 115 105 L 130 105 L 130 85 Z" fill="#166534"/><path d="M 135 85 L 135 105 L 150 105 L 150 85 Z" fill="#166534"/><path d="M 155 90 L 155 110 L 170 110 L 170 90 Z" fill="#166534"/><ellipse cx="145" cy="95" rx="15" ry="12" fill="#22c55e"/><circle cx="150" cy="93" r="3" fill="#000"/><rect x="55" y="105" width="20" height="8" fill="#166534" rx="3"/><rect x="170" y="105" width="20" height="8" fill="#166534" rx="3"/><rect x="65" y="125" width="18" height="8" fill="#166534" rx="3"/><rect x="162" y="125" width="18" height="8" fill="#166534" rx="3"/><text x="125" y="190" font-size="20" fill="#166534" text-anchor="middle" font-weight="bold">Kura-kura</text></svg>',
+                beetle2: '<svg viewBox="0 0 250 200" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="240" height="190" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" rx="8"/><ellipse cx="125" cy="90" rx="35" ry="45" fill="#7c2d12"/><ellipse cx="108" cy="75" rx="14" ry="20" fill="#92400e"/><ellipse cx="142" cy="75" rx="14" ry="20" fill="#92400e"/><line x1="90" y1="70" x2="70" y2="60" stroke="#7c2d12" stroke-width="3"/><line x1="90" y1="85" x2="70" y2="85" stroke="#7c2d12" stroke-width="3"/><line x1="90" y1="100" x2="70" y2="110" stroke="#7c2d12" stroke-width="3"/><line x1="160" y1="70" x2="180" y2="60" stroke="#7c2d12" stroke-width="3"/><line x1="160" y1="85" x2="180" y2="85" stroke="#7c2d12" stroke-width="3"/><line x1="160" y1="100" x2="180" y2="110" stroke="#7c2d12" stroke-width="3"/><circle cx="115" cy="70" r="3" fill="#fef3c7"/><circle cx="135" cy="70" r="3" fill="#fef3c7"/><text x="125" y="175" font-size="20" fill="#7c2d12" text-anchor="middle" font-weight="bold">Kumbang</text></svg>',
+                snake: '<svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="270" height="190" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="8"/><circle cx="50" cy="100" r="18" fill="#15803d"/><circle cx="80" cy="95" r="16" fill="#15803d"/><circle cx="105" cy="92" r="15" fill="#15803d"/><circle cx="128" cy="90" r="14" fill="#15803d"/><circle cx="150" cy="92" r="15" fill="#15803d"/><circle cx="172" cy="95" r="16" fill="#15803d"/><circle cx="195" cy="100" r="17" fill="#15803d"/><circle cx="218" cy="107" r="18" fill="#15803d"/><circle cx="45" cy="95" r="4" fill="#000"/><circle cx="52" cy="95" r="4" fill="#000"/><path d="M 35 102 Q 40 108 45 102" stroke="#dc2626" fill="none" stroke-width="2"/><text x="140" y="175" font-size="20" fill="#15803d" text-anchor="middle" font-weight="bold">Ular Melata</text></svg>',
+                curved_line: '<svg viewBox="0 0 250 200" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="240" height="190" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" rx="8"/><path d="M 40 100 Q 125 40 210 100" stroke="#3b82f6" stroke-width="6" fill="none" stroke-linecap="round"/><text x="125" y="170" font-size="20" fill="#f59e0b" text-anchor="middle" font-weight="bold">Garis Lengkung</text></svg>',
+                leaf_art: '<svg viewBox="0 0 250 220" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="240" height="210" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="8"/><ellipse cx="125" cy="100" rx="50" ry="70" fill="#22c55e"/><path d="M 125 30 L 125 170" stroke="#15803d" stroke-width="3"/><circle cx="110" cy="85" r="8" fill="#78350f"/><circle cx="140" cy="85" r="8" fill="#78350f"/><circle cx="125" cy="110" r="8" fill="#78350f"/><circle cx="100" cy="100" r="8" fill="#78350f"/><circle cx="150" cy="100" r="8" fill="#78350f"/><text x="125" y="200" font-size="18" fill="#15803d" text-anchor="middle" font-weight="bold">Daun dan Biji</text></svg>',
+                chick_art: '<svg viewBox="0 0 250 220" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="240" height="210" fill="#fef9c3" stroke="#eab308" stroke-width="2" rx="8"/><circle cx="125" cy="90" r="35" fill="#fbbf24"/><circle cx="125" cy="140" r="25" fill="#fbbf24"/><circle cx="115" cy="85" r="4" fill="#000"/><circle cx="135" cy="85" r="4" fill="#000"/><polygon points="125,95 120,100 130,100" fill="#f97316"/><rect x="110" y="160" width="10" height="20" fill="#f97316"/><rect x="130" y="160" width="10" height="20" fill="#f97316"/><circle cx="90" cy="100" r="6" fill="#eab308"/><circle cx="105" cy="110" r="6" fill="#eab308"/><circle cx="145" cy="110" r="6" fill="#eab308"/><circle cx="160" cy="100" r="6" fill="#eab308"/><text x="125" y="205" font-size="18" fill="#78350f" text-anchor="middle" font-weight="bold">Biji Jagung</text></svg>',
+                tree_art: '<svg viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="240" height="240" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" rx="8"/><circle cx="100" cy="80" r="15" fill="#22c55e"/><circle cx="125" cy="70" r="15" fill="#22c55e"/><circle cx="150" cy="80" r="15" fill="#22c55e"/><circle cx="112" cy="95" r="15" fill="#22c55e"/><circle cx="138" cy="95" r="15" fill="#22c55e"/><rect x="115" y="110" width="20" height="50" fill="#78350f"/><circle cx="100" cy="75" r="8" fill="#0ea5e9"/><circle cx="125" cy="85" r="8" fill="#0ea5e9"/><circle cx="150" cy="75" r="8" fill="#0ea5e9"/><circle cx="112" cy="90" r="8" fill="#0ea5e9"/><circle cx="138" cy="90" r="8" fill="#0ea5e9"/><text x="125" y="220" font-size="18" fill="#0284c7" text-anchor="middle" font-weight="bold">Tutup Botol</text></svg>',
+                family_smile: '<svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="290" height="240" fill="#fce7f3" stroke="#db2777" stroke-width="2" rx="8"/><circle cx="80" cy="90" r="25" fill="#fbbf24"/><rect x="60" y="115" width="40" height="60" fill="#ec4899" rx="5"/><circle cx="74" cy="85" r="4" fill="#000"/><circle cx="86" cy="85" r="4" fill="#000"/><path d="M 72 100 Q 80 108 88 100" stroke="#000" fill="none" stroke-width="2"/><circle cx="150" cy="80" r="28" fill="#fbbf24"/><rect x="128" y="108" width="44" height="70" fill="#3b82f6" rx="5"/><circle cx="142" cy="74" r="4" fill="#000"/><circle cx="158" cy="74" r="4" fill="#000"/><path d="M 140 92 Q 150 102 160 92" stroke="#000" fill="none" stroke-width="3"/><circle cx="220" cy="100" r="22" fill="#fbbf24"/><rect x="202" y="122" width="36" height="55" fill="#10b981" rx="5"/><circle cx="213" cy="95" r="4" fill="#000"/><circle cx="227" cy="95" r="4" fill="#000"/><path d="M 215 108 L 225 108" stroke="#000" stroke-width="2"/><text x="80" y="210" font-size="16" fill="#db2777" text-anchor="middle">Temnia</text><text x="150" y="210" font-size="16" fill="#db2777" text-anchor="middle" font-weight="bold">Ibu</text><text x="220" y="210" font-size="16" fill="#db2777" text-anchor="middle">Mb Agy</text></svg>',
+                tree_ground: '<svg viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="240" height="240" fill="#dfe3ee" stroke="#475569" stroke-width="2" rx="8"/><circle cx="125" cy="70" r="40" fill="#22c55e"/><circle cx="100" cy="60" r="30" fill="#16a34a"/><circle cx="150" cy="60" r="30" fill="#16a34a"/><rect x="110" y="110" width="30" height="80" fill="#78350f"/><line x1="30" y1="190" x2="220" y2="190" stroke="#000" stroke-width="4"/><text x="125" y="225" font-size="18" fill="#475569" text-anchor="middle" font-weight="bold">Garis Tanah</text></svg>',
+                proportion: '<svg viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="240" height="240" fill="#fef9c3" stroke="#eab308" stroke-width="2" rx="8"/><circle cx="125" cy="70" r="35" fill="#fbbf24"/><circle cx="115" cy="65" r="5" fill="#000"/><circle cx="135" cy="65" r="5" fill="#000"/><path d="M 115 82 Q 125 88 135 82" stroke="#000" fill="none" stroke-width="2"/><rect x="100" y="105" width="50" height="60" fill="#3b82f6" rx="8"/><rect x="80" y="115" width="20" height="40" fill="#60a5fa" rx="5"/><rect x="150" y="115" width="20" height="40" fill="#60a5fa" rx="5"/><rect x="105" y="165" width="18" height="50" fill="#1e40af" rx="4"/><rect x="127" y="165" width="18" height="50" fill="#1e40af" rx="4"/><line x1="175" y1="70" x2="210" y2="70" stroke="#dc2626" stroke-width="3" marker-end="url(#arrowred)"/><text x="195" y="60" font-size="14" fill="#dc2626" font-weight="bold">Besar</text></svg>',
+                bird_tail: '<svg viewBox="0 0 250 220" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="240" height="210" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" rx="8"/><circle cx="140" cy="100" r="30" fill="#f59e0b"/><circle cx="170" cy="95" r="20" fill="#f59e0b"/><circle cx="165" cy="90" r="4" fill="#000"/><polygon points="185,95 175,100 175,90" fill="#f97316"/><rect x="125" y="125" width="12" height="25" fill="#f97316"/><rect x="143" y="125" width="12" height="25" fill="#f97316"/><polygon points="90,100 110,85 110,115" fill="#3b82f6"/><circle cx="95" cy="100" r="8" fill="#60a5fa"/><circle cx="105" cy="95" r="6" fill="#60a5fa"/><circle cx="105" cy="105" r="6" fill="#60a5fa"/><text x="125" y="195" font-size="18" fill="#0284c7" text-anchor="middle" font-weight="bold">Ekor Segitiga</text></svg>',
+                throw_ball: '<svg viewBox="0 0 280 250" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="270" height="240" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" rx="8"/><circle cx="100" cy="80" r="25" fill="#fbbf24"/><circle cx="94" cy="75" r="4" fill="#000"/><circle cx="106" cy="75" r="4" fill="#000"/><path d="M 92 88 Q 100 93 108 88" stroke="#000" fill="none" stroke-width="2"/><rect x="80" y="105" width="40" height="50" fill="#3b82f6" rx="5"/><rect x="50" y="115" width="30" height="10" fill="#60a5fa" rx="3" transform="rotate(-45 65 120)"/><rect x="85" y="155" width="15" height="35" fill="#1e40af" rx="3"/><rect x="100" y="155" width="15" height="35" fill="#1e40af" rx="3"/><circle cx="180" cy="70" r="20" fill="#ef4444"/><circle cx="185" cy="65" r="3" fill="#fff"/><path d="M 130 120 Q 155 90 175 75" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrow)"/><text x="140" y="225" font-size="18" fill="#f59e0b" text-anchor="middle" font-weight="bold">Melempar Bola</text></svg>',
+                roll_ball: '<svg viewBox="0 0 280 250" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="270" height="240" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" rx="8"/><circle cx="90" cy="80" r="25" fill="#fbbf24"/><rect x="70" y="105" width="40" height="50" fill="#10b981" rx="5"/><rect x="45" y="115" width="25" height="10" fill="#22c55e" rx="3" transform="rotate(-30 57 120)"/><rect x="75" y="155" width="15" height="35" fill="#065f46" rx="3"/><rect x="90" y="155" width="15" height="35" fill="#065f46" rx="3"/><circle cx="190" cy="170" r="18" fill="#ef4444"/><circle cx="195" cy="165" r="3" fill="#fff"/><path d="M 115 145 Q 150 155 185 168" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,5"/><line x1="40" y1="190" x2="240" y2="190" stroke="#64748b" stroke-width="3"/><text x="140" y="225" font-size="18" fill="#0284c7" text-anchor="middle" font-weight="bold">Menggelinding</text></svg>',
+                kick_ball: '<svg viewBox="0 0 280 250" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="270" height="240" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="8"/><circle cx="100" cy="70" r="25" fill="#fbbf24"/><circle cx="94" cy="65" r="4" fill="#000"/><circle cx="106" cy="65" r="4" fill="#000"/><path d="M 92 78 Q 100 83 108 78" stroke="#000" fill="none" stroke-width="2"/><rect x="80" y="95" width="40" height="50" fill="#ec4899" rx="5"/><rect x="85" y="145" width="15" height="25" fill="#be185d" rx="3"/><rect x="100" y="145" width="15" height="40" fill="#be185d" rx="3" transform="rotate(-45 107 165)"/><circle cx="160" cy="160" r="22" fill="#000"/><circle cx="165" cy="155" r="4" fill="#fff"/><path d="M 155 145 L 165 155 L 155 165" stroke="#fff" stroke-width="2" fill="none"/><path d="M 120 160 L 135 158" stroke="#94a3b8" stroke-width="3" stroke-dasharray="3,3"/><text x="140" y="225" font-size="18" fill="#16a34a" text-anchor="middle" font-weight="bold">Menendang Bola</text></svg>',
+                forward_roll: '<svg viewBox="0 0 280 250" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="270" height="240" fill="#fce7f3" stroke="#db2777" stroke-width="2" rx="8"/><path d="M 60 150 Q 80 120 110 110 Q 140 105 160 120 Q 180 140 190 170" stroke="#4f46e5" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="110" cy="115" r="18" fill="#fbbf24"/><ellipse cx="130" cy="135" rx="25" ry="20" fill="#3b82f6" transform="rotate(-30 130 135)"/><path d="M 60 150 L 65 145" stroke="#60a5fa" stroke-width="3"/><path d="M 70 148 L 75 143" stroke="#60a5fa" stroke-width="3"/><path d="M 180 165 L 185 170" stroke="#60a5fa" stroke-width="3"/><path d="M 175 155 L 180 160" stroke="#60a5fa" stroke-width="3"/><path d="M 50 175 C 80 175 100 175 130 175 C 160 175 180 175 210 175" stroke="#94a3b8" stroke-width="3"/><text x="140" y="220" font-size="18" fill="#db2777" text-anchor="middle" font-weight="bold">Berguling Ke Depan</text></svg>'
+            };
+            return svgs[type] || '';
+        }
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function shuffleAnswers(question) {
+            const indices = [0, 1, 2];
+            const shuffledIndices = shuffleArray(indices);
+            
+            return {
+                ...question,
+                answers: shuffledIndices.map(i => question.answers[i]),
+                correct: shuffledIndices.indexOf(question.correct)
+            };
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function showNotification(emoji, text, duration = 2000) {
+            const notif = document.getElementById('notification');
+            const notifEmoji = document.getElementById('notifEmoji');
+            const notifText = document.getElementById('notifText');
+
+            notifEmoji.textContent = emoji;
+            notifText.textContent = text;
+            notif.classList.add('show');
+
+            setTimeout(() => {
+                notif.classList.remove('show');
+            }, duration);
+        }
+
+        function playSuccessSound() {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 523.25;
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.5);
+            
+            setTimeout(() => {
+                const osc2 = audioContext.createOscillator();
+                const gain2 = audioContext.createGain();
+                osc2.connect(gain2);
+                gain2.connect(audioContext.destination);
+                osc2.frequency.value = 659.25;
+                gain2.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gain2.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                osc2.start(audioContext.currentTime);
+                osc2.stop(audioContext.currentTime + 0.5);
+            }, 150);
+        }
+
+        function playErrorSound() {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 200;
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.3);
+        }
+
+        function fireBigConfetti() {
+            const duration = 3000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 2000 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+                
+                confetti({
+                    ...defaults,
+                    particleCount,
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 }
+                });
+                confetti({
+                    ...defaults,
+                    particleCount,
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 }
+                });
+            }, 250);
+
+            playSuccessSound();
+        }
+
+        function fireConfetti() {
+            confetti({
+                particleCount: 150,
+                spread: 100,
+                origin: { y: 0.6 },
+                colors: ['#667eea', '#764ba2', '#f59e0b', '#ec4899', '#10b981']
+            });
+            
+            setTimeout(() => {
+                confetti({
+                    particleCount: 100,
+                    angle: 60,
+                    spread: 70,
+                    origin: { x: 0 },
+                    colors: ['#667eea', '#764ba2', '#f59e0b', '#ec4899', '#10b981']
+                });
+            }, 200);
+            
+            setTimeout(() => {
+                confetti({
+                    particleCount: 100,
+                    angle: 120,
+                    spread: 70,
+                    origin: { x: 1 },
+                    colors: ['#667eea', '#764ba2', '#f59e0b', '#ec4899', '#10b981']
+                });
+            }, 400);
+
+            playSuccessSound();
+        }
+
+        function speakQuestion() {
+            if (!currentQuestion) return;
+
+            synth.cancel();
+
+            // Tunggu voices dimuat terlebih dahulu
+            const speak = () => {
+                const voices = synth.getVoices();
+                
+                // Cari suara perempuan Indonesia dengan prioritas yang lebih baik
+                let selectedVoice = voices.find(voice => 
+                    voice.lang.includes('id-ID') && 
+                    (voice.name.toLowerCase().includes('female') || 
+                     voice.name.toLowerCase().includes('damayanti') ||
+                     voice.name.toLowerCase().includes('intan'))
+                ) || voices.find(voice => 
+                    voice.lang.includes('id') && 
+                    (voice.name.toLowerCase().includes('female') || 
+                     voice.name.toLowerCase().includes('woman'))
+                ) || voices.find(voice => 
+                    voice.lang.includes('id-ID')
+                ) || voices.find(voice => 
+                    voice.lang.includes('id')
+                );
+
+                // Log untuk debugging
+                console.log('Suara yang dipilih:', selectedVoice ? selectedVoice.name : 'Default');
+                console.log('Semua suara Indonesia:', voices.filter(v => v.lang.includes('id')).map(v => v.name));
+
+                let textToSpeak = currentQuestion.question.replace(/\n/g, '. ');
+                
+                const utterance = new SpeechSynthesisUtterance(textToSpeak);
+                utterance.lang = 'id-ID';
+                utterance.rate = 0.7; // Lebih lambat
+                utterance.pitch = 1.4; // Pitch lebih tinggi untuk suara perempuan
+                utterance.volume = 1.0;
+                
+                if (selectedVoice) {
+                    utterance.voice = selectedVoice;
+                }
+                
+                synth.speak(utterance);
+
+                utterance.onend = () => {
+                    setTimeout(() => {
+                        currentQuestion.answers.forEach((answer, index) => {
+                            setTimeout(() => {
+                                const answerUtterance = new SpeechSynthesisUtterance(
+                                    `Pilihan ${String.fromCharCode(97 + index)}. ${answer}`
+                                );
+                                answerUtterance.lang = 'id-ID';
+                                answerUtterance.rate = 0.7;
+                                answerUtterance.pitch = 1.4;
+                                answerUtterance.volume = 1.0;
+                                
+                                if (selectedVoice) {
+                                    answerUtterance.voice = selectedVoice;
+                                }
+                                
+                                synth.speak(answerUtterance);
+                            }, index * 2000); // Jeda lebih panjang antar pilihan
+                        });
+                    }, 800);
+                };
+            };
+
+            // Pastikan voices sudah dimuat
+            if (synth.getVoices().length > 0) {
+                speak();
+            } else {
+                synth.addEventListener('voiceschanged', speak, { once: true });
+            }
+        }
+
+        document.getElementById('startBtn').addEventListener('click', () => {
+            showPage('loginPage');
+        });
+
+        document.getElementById('loginBtn').addEventListener('click', async () => {
+            const nameInput = document.getElementById('studentName');
+            const name = nameInput.value.trim();
+
+            if (name === '') {
+                showNotification('😕', 'Tolong isi nama kamu dulu ya!');
+                return;
+            }
+
+            currentStudent = name;
+            
+            fireBigConfetti();
+            showNotification('🎉', `Selamat ${name}, kamu berhasil login!`, 2500);
+
+            setTimeout(() => {
+                document.getElementById('studentNameDisplay').textContent = name;
+                showPage('subjectPage');
+            }, 2500);
+        });
+
+        function getSubjectName(subjectCode) {
+            const names = {
+                'pai': 'Pendidikan Agama Islam dan Budi Pekerti',
+                'pancasila': 'Pendidikan Pancasila',
+                'indonesia': 'Bahasa Indonesia',
+                'matematika': 'Matematika',
+                'senirupa': 'Seni Rupa',
+                'pjok': 'PJOK',
+                'bmr_bab1': 'Budaya Melayu Riau - Bab 1: Keluarga',
+                'bmr_bab2': 'Budaya Melayu Riau - Bab 2: Lancang Kuning & Adab'
+            };
+            return names[subjectCode] || subjectCode;
+        }
+
+        function showBMRChapters() {
+            showPage('bmrChaptersPage');
+        }
+
+        function startQuiz(subject) {
+            if (allQuestions[subject]) {
+                currentSubject = subject;
+                const questions = allQuestions[subject];
+                shuffledQuestions = shuffleArray(questions.map(q => shuffleAnswers(q)));
+                quizData = shuffledQuestions;
+                currentQuestionIndex = 0;
+                correctAnswers = 0;
+                document.getElementById('quizSubject').textContent = getSubjectName(subject);
+                showPage('quizPage');
+                displayQuestion();
+            }
+        }
+
+        function displayQuestion() {
+            if (currentQuestionIndex >= quizData.length) {
+                finishQuiz();
+                return;
+            }
+
+            const question = quizData[currentQuestionIndex];
+            currentQuestion = question;
+            const quizContent = document.getElementById('quizContent');
+            const progress = document.getElementById('quizProgress');
+
+            progress.textContent = `Soal ${currentQuestionIndex + 1} dari ${quizData.length}`;
+
+            let imageHTML = '';
+            if (question.image) {
+                imageHTML = `<div class="question-image">${getImageSVG(question.image)}</div>`;
+            }
+
+            const answersHTML = question.answers.map((answer, index) => {
+                return `<button class="answer-btn" onclick="checkAnswer(${index})">${String.fromCharCode(97 + index)}. ${answer}</button>`;
+            }).join('');
+
+            quizContent.innerHTML = `
+                <div class="question-card">
+                    <div class="question-number">Soal ${currentQuestionIndex + 1}</div>
+                    <div class="question-text">${question.question}</div>
+                    ${imageHTML}
+                    <div class="answers">
+                        ${answersHTML}
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkAnswer(selectedIndex) {
+            const question = quizData[currentQuestionIndex];
+            const answerButtons = document.querySelectorAll('.answer-btn');
+            
+            answerButtons.forEach(btn => btn.disabled = true);
+
+            const isCorrect = selectedIndex === question.correct;
+            if (isCorrect) {
+                correctAnswers++;
+            }
+
+            if (isCorrect) {
+                answerButtons[selectedIndex].classList.add('correct');
+                fireConfetti();
+                showNotification('😊', 'Selamat! Jawaban kamu benar!', 2000);
+            } else {
+                answerButtons[selectedIndex].classList.add('incorrect');
+                answerButtons[question.correct].classList.add('correct');
+                playErrorSound();
+                showNotification('😢', 'Maaf, jawaban kamu masih salah', 2000);
+            }
+
+            setTimeout(() => {
+                currentQuestionIndex++;
+                displayQuestion();
+            }, 2500);
+        }
+
+        function finishQuiz() {
+            const score = Math.round((correctAnswers / quizData.length) * 100);
+            
+            const scoreData = {
+                student: currentStudent,
+                subject: getSubjectName(currentSubject),
+                score: score,
+                total: quizData.length,
+                date: new Date().toISOString()
+            };
+            
+            allScoresData.push(scoreData);
+            localStorage.setItem('quizScores', JSON.stringify(allScoresData));
+
+            document.getElementById('finalScore').textContent = `Nilai kamu: ${score}`;
+            showPage('completionPage');
+            fireBigConfetti();
+        }
+
+        function showRanking() {
+            const rankingContent = document.getElementById('rankingContent');
+            
+            const savedScores = localStorage.getItem('quizScores');
+            if (savedScores) {
+                allScoresData = JSON.parse(savedScores);
+            }
+
+            if (allScoresData.length === 0) {
+                rankingContent.innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <div style="font-size: 60px; margin-bottom: 20px;">📊</div>
+                        <p style="font-size: 24px; color: #666;">Belum ada data rangking.</p>
+                        <p style="font-size: 20px; color: #999;">Selesaikan kuis untuk masuk ke papan rangking!</p>
+                    </div>
+                `;
+                showPage('rankingPage');
+                return;
+            }
+
+            const studentScores = {};
+            allScoresData.forEach(record => {
+                const key = `${record.student}_${record.subject}`;
+                if (!studentScores[key] || record.score > studentScores[key].score) {
+                    studentScores[key] = record;
+                }
+            });
+
+            const sortedScores = Object.values(studentScores).sort((a, b) => b.score - a.score);
+
+            const medals = ['🥇', '🥈', '🥉'];
+            
+            let tableHTML = `
+                <table class="ranking-table">
+                    <thead>
+                        <tr>
+                            <th>Peringkat</th>
+                            <th>Nama</th>
+                            <th>Mata Pelajaran</th>
+                            <th>Nilai</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            sortedScores.forEach((record, index) => {
+                const medal = index < 3 ? `<span class="ranking-medal">${medals[index]}</span>` : '';
+                tableHTML += `
+                    <tr>
+                        <td>${medal}${index + 1}</td>
+                        <td>${record.student}</td>
+                        <td>${record.subject}</td>
+                        <td><strong>${record.score}</strong></td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += `
+                    </tbody>
+                </table>
+            `;
+
+            rankingContent.innerHTML = tableHTML;
+            showPage('rankingPage');
+        }
+
+        function backToSubjects() {
+            showPage('subjectPage');
+            currentQuestionIndex = 0;
+            synth.cancel();
+        }
+
+        // Load scores on startup
+        const savedScores = localStorage.getItem('quizScores');
+        if (savedScores) {
+            allScoresData = JSON.parse(savedScores);
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a213d0e07b789b6',t:'MTc2MzczOTEzMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
